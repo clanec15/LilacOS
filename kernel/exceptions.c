@@ -5,7 +5,7 @@ void exception(uint32_t cause, uint32_t epc, uint32_t status, uint32_t badvaddr)
 {
 	uint32_t excCode = (cause >> 2) & 0x1f;
 
-	uart_puts("[---   EXCEPTION   ---]\n");
+	uart_puts("[---   what   ---]\n");
 	uart_puts("[X] EXCEPTION CODE: ");
 	hexPrint(excCode);
 	uart_puts("\n[1] EPC: ");
