@@ -1,14 +1,11 @@
 #include "../drivers/uart.h"
+#include "../lib/kprint.h"
+
+
 
 void kmain(void)
 {
 	uart_puts("Hello From Lilac OS!!\n");
-	while(1){
-		char in = uart_getc();
-		if(in == '\r'){
-			uart_puts("\r\n");
-		} else {
-			uart_putc(in);
-		}
-	}
+	uart_puts("Exception test: \n");
+	__asm__ volatile ("lw $t0, 0(%0)" :: "r"(0x80100001) : "$t0");
 }

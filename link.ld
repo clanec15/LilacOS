@@ -23,6 +23,11 @@ SECTIONS{
 		_bss_end = .;
 	}
 
+	.vectors ALIGN(0x1000) : {
+		_vectors_start = .;
+		KEEP(*(.vectors*))
+	}
+
 	. = ALIGN(16);
 	. = . + 0x10000;
 	_stack_top = .;

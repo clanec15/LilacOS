@@ -8,6 +8,13 @@ _start:
 	la $sp, _stack_top
 	la $t0, _bss_start
 	la $t1, _bss_end
+	la $t2, _vectors_start
+	mtc0 $t2, $15, 1
+	mfc0 $t6, $12, 0
+	li $t9, 0xFFBFFFFF
+	and $t6, $t6, $t9
+	mtc0 $t6, $12, 0
+	ehb
 
 bss_clear:
 	beq $t0, $t1, bss_done

@@ -4,7 +4,7 @@ OBJDUMP = $(CROSS)objdump
 BUILD = ./build
 CFLAGS = -EL -march=mips32r2 -mabi=32 -msoft-float -mno-abicalls -fno-pic -mno-shared -G0 -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -g -O2 -Wall -Wextra -MMD -MP -I.
 LDFLAGS = -T $(LINKS) --no-warn-rwx-segments
-SRCS   = test.S kernel/kmain.c drivers/uart.c
+SRCS   = test.S kernel/kmain.c drivers/uart.c lib/kprint.c cpu/exceptions.S kernel/exceptions.c
 OBJS = $(patsubst %.S,$(BUILD)/%.o,$(patsubst %.c,$(BUILD)/%.o,$(SRCS)))
 DEPS   = $(OBJS:.o=.d)
 LINKS = ./link.ld
