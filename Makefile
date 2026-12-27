@@ -3,9 +3,9 @@ OBJCOPY = $(CROSS)objcopy
 OBJDUMP = $(CROSS)objdump
 BUILD = ./build
 CFLAGS = -EL -march=mips32r2 -mabi=32 -msoft-float -mno-abicalls -fno-pic -mno-shared -G0 -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -g -O2 -Wall -Wextra -MMD -MP
-LDFLAGS = -T $(LINKS)
-SRCS   = test.S
-OBJS   = $(patsubst %.S,$(BUILD)/%.o,$(SRCS))
+LDFLAGS = -T $(LINKS) --no-warn-rwx-segments
+SRCS   = test.S kernel/kmain.c
+OBJS = $(patsubst %.S,$(BUILD)/%.o,$(patsubst %.c,$(BUILD)/%.o,$(SRCS)))
 DEPS   = $(OBJS:.o=.d)
 LINKS = ./link.ld
 KERNEL = ./build/mkrnl.elf
@@ -25,7 +25,12 @@ all: $(KERNEL)
 $(BUILD):
 	mkdir -p $@
 
-$(BUILD)/%.o: %.S | $(BUILD)
+$(BUILD)/%.o: %.S
+	@mkdir -p $(dir $@)
+	$(CROSS)gcc $(CFLAGS) -c $< -o $@
+
+$(BUILD)/%.o: %.c
+	@mkdir -p $(dir $@)
 	$(CROSS)gcc $(CFLAGS) -c $< -o $@
 
 $(KERNEL): $(OBJS) $(LINKS) | $(BUILD)
