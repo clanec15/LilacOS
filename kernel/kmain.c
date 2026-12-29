@@ -2,11 +2,11 @@
 #include "../lib/kprint.h"
 
 extern void timer_init(void);
+extern void shell(void);
 
 void kmain(void)
 {
 	uart_puts("Hello From Lilac OS!!\n");
-	uart_puts("Interrupt Test\n");
 	timer_init();
-	while(1){};
+	shell();
 }

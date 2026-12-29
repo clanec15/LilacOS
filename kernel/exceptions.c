@@ -31,8 +31,6 @@ void exception(TrapFrame *tp)
 			:
 			: "$t0", "$t1");
 		tick += 1;
-		udecPrint(tick);
-		uart_putc('\n');
 		return;
 	}
 
