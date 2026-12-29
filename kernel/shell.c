@@ -1,6 +1,7 @@
 #include "../drivers/uart.h"
 #include "../lib/liblic.h"
 #include "../lib/kprint.h"
+#include <stdint.h>
 #define BUF_SIZE 128
 extern volatile uint32_t tick;
 
@@ -25,7 +26,7 @@ void shell()
 				len = 0;
 				if (kstrcmp(buf, "help") == 0)
 				{
-					uart_puts("help: Print Available Commands\nticks: Print Current system tick\nSyscall: Test\nClear: Clear Terminal\n");
+					uart_puts("help: Print Available Commands\nticks: Print Current system tick\nsyscall: Test\nclear: Clear Terminal\n");
 				}
 				else if (kstrcmp(buf, "ticks") == 0)
 				{

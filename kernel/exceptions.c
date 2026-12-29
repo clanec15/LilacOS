@@ -19,7 +19,7 @@ void exception(TrapFrame *tp)
 	uint32_t excCode = (tp->cause >> 2) & 0x1f;
 	uint32_t bd_flag = (tp->cause & 0x80000000);
 
-	if ((excCode == 0) & ((tp->cause & 0x8000) != 0))
+	if ((excCode == 0) && ((tp->cause & 0x8000) != 0))
 	{
 		__asm__ __volatile__(
 			"mfc0 $t0, $9, 0\n\t"
