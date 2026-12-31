@@ -3,6 +3,7 @@
 #include "../lib/kprint.h"
 #include <stdint.h>
 #define BUF_SIZE 128
+#define MAX_ARGS 16
 extern volatile uint32_t tick;
 
 void shell()
@@ -19,31 +20,93 @@ void shell()
 		case '\n':
 		case '\r':
 		{
+			char *argv[MAX_ARGS];
+			int argc = 0;
 			uart_putc('\n');
 			if (len > 0)
 			{
 				buf[len] = '\0';
 				len = 0;
-				if (kstrcmp(buf, "help") == 0)
+				char *arr = buf;
+				while (*arr != '\0' && argc < MAX_ARGS)
 				{
-					uart_puts("help: Print Available Commands\nticks: Print Current system tick\nsyscall: Test\nclear: Clear Terminal\n");
+					while (*arr == '\t' || *arr == 32)
+					{
+						arr++;
+					}
+					if (*arr == '\0')
+						break;
+					argv[argc] = arr;
+					argc++;
+					while (*arr != '\t' && *arr != 32)
+					{
+						if (*arr == '\0')
+							break;
+						arr++;
+					}
+					if (*arr != '\0')
+					{
+						*arr = '\0';
+						arr++;
+					}
 				}
-				else if (kstrcmp(buf, "ticks") == 0)
+			}
+			if (argc > 0)
+			{
+
+				if (kstrcmp(argv[0], "echo") == 0)
+				{
+					for (int i = 1; i < argc; i++)
+					{
+						uart_puts(argv[i]);
+						if (i < argc - 1)
+						{
+							uart_putc(' ');
+						}
+					}
+					uart_putc('\n');
+				}
+				else if (kstrcmp(argv[0], "help") == 0)
+				{
+					uart_puts("help: print this menu\nticks: Print current system tick\nsyscall: Test\necho: make the computer talk\nclear: Clears screen\nstoint: converts text to number\n");
+				}
+				else if (kstrcmp(argv[0], "ticks") == 0)
 				{
 					udecPrint(tick);
 					uart_putc('\n');
 				}
-				else if (kstrcmp(buf, "syscall") == 0)
+				else if (kstrcmp(argv[0], "syscall") == 0)
 				{
 					__asm__ __volatile__("syscall");
 				}
-				else if (kstrcmp(buf, "clear") == 0)
+				else if (kstrcmp(argv[0], "clear") == 0)
 				{
 					uart_puts("\033[2J\033[H");
 				}
+				else if (kstrcmp(argv[0], "stoint") == 0)
+				{
+					if (argc < 2)
+					{
+						uart_puts("Usage: stoint [HEX/DEC NUMBER]\n");
+					}
+					else
+					{
+						uint32_t out;
+						int stat = stoint(argv[1], &out);
+						if (stat == -1)
+						{
+							uart_puts("ERROR!\n");
+						}
+						else
+						{
+							udecPrint(out);
+							uart_putc('\n');
+						}
+					}
+				}
 				else
 				{
-					uart_puts("Unknown Command\n");
+					uart_puts("Unknown Command...\n");
 				}
 			}
 		}
